@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When alpha_1 vanishes, alpha_2 is nonzero and determines ell_i from kappa_i. The polynomial is defined at zero and repeated wave numbers, so those tuples occur in the universal test.",
+      "clause": "zero-order-vanishing",
+      "conclusion": "The left conjunct sets the real polynomial fourSC to zero throughout the dispersion locus at exponent 1, as the algebraic four-soliton condition in the k = 0 case of Lemma 2.3.",
+      "definitions": "At k = 0, hirotaP uses exponent 1. The even symbol and the corrected fifth terminal factor identify the displayed sign sum with the eight terms of fourSC.",
+      "dependencies": "The clause uses real arithmetic and the definitions hirotaP, dispersion and fourSC with componentwise product-group operations. The first conjunct of the pinned theorem uses identical definitions.",
+      "hypotheses": "The coefficient pair may have one zero entry. Each of the four vectors satisfies the undivided cubic dispersion equation from (2.32), used with four indices in (2.42).",
+      "nonvacuity": "For any wave-number quadruple, one can solve for omega_i if alpha_1 is nonzero, or solve for ell_i if alpha_2 is nonzero. Every admissible coefficient pair therefore has dispersive tuples.",
+      "quantifiers": "For each nonzero real coefficient pair, the clause tests every ordered quadruple of real triples satisfying the four dispersion equations. Lean quantifies p over Fin 4 before assuming componentwise dispersion.",
+      "scope_and_credit": "Gürses and Pekcan give the k = 0 four-soliton ansatz in Remark 3, equation (2.42). The frozen clause treats its cleared polynomial condition. The pinned TrureTuring declaration supplies the Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive case k = 1 uses exponent 3 as in (2.40). The range also includes the next two reported cases and every larger k. The coefficient branch alpha_1 = 0 with alpha_2 nonzero remains available.",
+      "clause": "positive-order-failure",
+      "conclusion": "The witness gives a nonzero polynomial value on the dispersion locus. This expresses failure of the identity and matches the extra parameter condition discussed after (2.43).",
+      "definitions": "The bracket exponent is the odd integer 2*k+1. Evenness of the resulting symbol preserves each pair factor under reversal of its argument and gives the eight terms in fourSC.",
+      "dependencies": "The clause reuses the real polynomial, undivided dispersion and eight-term test from the first conjunct. The second conjunct of the pinned theorem has the same hypotheses, existential domain and nonzero conclusion.",
+      "hypotheses": "The existential tuple satisfies the same cubic dispersion equation at each index, and the antecedent restricts the real coefficient pair to be nonzero and k to be positive.",
+      "nonvacuity": "The admissible coefficient domain is nonempty, and the positive index range contains 1. The pinned theorem supplies a witness with a nonzero test value for every such pair and index on the same dispersive locus.",
+      "quantifiers": "For every nonzero real coefficient pair and each natural k with 1 <= k, Lean asserts a witness p of type Fin 4 into real triples. The witness is quantified after the coefficients and k.",
+      "scope_and_credit": "Gürses and Pekcan compute k = 1 in equation (2.43), report similar results for k = 2 and 3, and conjecture the full positive range in Lemma 2.3. The fixed upstream result proves that full algebraic assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24d08d37ce71025fb41d9dc29e91aec45bb9849c60ecf7ace9c01a815cd13072",
+  "repository": "lean4human/L4H-20261210-042146-8230-GursesPekcanFourSoliton",
+  "reviewer_operation": "site-review-M5iIhJp0Pmz9bRlFc5DTtHFiPrBfTFF49abp3gAU7ck",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper states one conjecture in the two sentences of Lemma 2.3. The first clause covers k = 0 and the second covers every k >= 1. Both use the family (2.31), dispersion branch (2.32) and corrected condition (1.5). The abstract, Introduction and conclusion restate the same conjecture.",
+  "source_digest": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1",
+  "target_id": "proposition"
+}

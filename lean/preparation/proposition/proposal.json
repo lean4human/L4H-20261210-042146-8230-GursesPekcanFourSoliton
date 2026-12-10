@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every allowed pair $(\\alpha_1,\\alpha_2)$, $\\mathcal{F}_0(p)=0$ for every $p$ satisfying the dispersion relation.",
+      "id": "zero-order-vanishing",
+      "lean_fragment": "  (∀ α₁ α₂ : ℝ, (α₁, α₂) ≠ (0, 0) → ∀ p : Fin 4 → ℝ × ℝ × ℝ,\n      (∀ i, GursesPekcanFourSolitonTarget.dispersion α₁ α₂ (p i)) → GursesPekcanFourSolitonTarget.fourSC (GursesPekcanFourSolitonTarget.hirotaP α₁ α₂ 1) p = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each allowed pair and each integer $k\\ge1$, prove that there exists such a $p$ with $\\mathcal{F}_k(p)\\ne0$.",
+      "id": "positive-order-failure",
+      "lean_fragment": "∀ α₁ α₂ : ℝ, (α₁, α₂) ≠ (0, 0) → ∀ k : ℕ, 1 ≤ k →\n      ∃ p : Fin 4 → ℝ × ℝ × ℝ, (∀ i, GursesPekcanFourSolitonTarget.dispersion α₁ α₂ (p i)) ∧\n        GursesPekcanFourSolitonTarget.fourSC (GursesPekcanFourSolitonTarget.hirotaP α₁ α₂ (2 * k + 1)) p ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ddd573e7b0bf0cd67ddd4e62d7544fd8c343f80",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the corrected eight-term test as a universal identity at k = 0 and as an existential failure of the identity for each admissible coefficient pair and each positive k.",
+      "credit": "Metin Gürses and Aslı Pekcan state the conjecture in arXiv:2511.18466v1, §2.2, Lemma 2.3. Remark 3 gives the k = 0 construction and k = 1 calculation, and reports similar results for k = 2 and 3. The pinned TrureTuring declaration supplies the formal proof.",
+      "motivation": "Lemma 2.2 establishes the three-soliton condition throughout the Hirota family (2.31). The four-soliton test asks at which index the dispersion relation alone makes the test vanish identically.",
+      "statement": "For $k=0,1,2,\\ldots$, consider the Hirota bilinear equation\n\n$$\nD_x(D_x^3+\\alpha_1 D_t+\\alpha_2 D_y)^{2k+1}\\{f\\cdot f\\}=0.\n$$\n\nWrite $p=(p_1,p_2,p_3,p_4)$ with $p_i=(\\kappa_i,\\omega_i,\\ell_i)\\in\\mathbb{R}^3$, and use the polynomial\n\n$$\nP_k(\\kappa,\\omega,\\ell)=\\kappa(\\kappa^3+\\alpha_1\\omega+\\alpha_2\\ell)^{2k+1}.\n$$\n\nThe four-soliton condition is the equation $\\mathcal{F}_k(p)=0$, where\n\n$$\n\\mathcal{F}_k(p)=\n\\sum_{\\substack{\\sigma\\in\\{\\pm1\\}^4\\\\ \\sigma_1=1}}\n\\left(\\prod_{i=1}^4 \\sigma_i\\right)P_k\\!\\left(\\sum_{i=1}^4 \\sigma_i p_i\\right)\\prod_{1\\le i<j\\le4} P_k(\\sigma_i p_i-\\sigma_j p_j).\n$$\n\nIn the displayed expansion (1.5) of the paper, the last factor of the fifth term is read as $P_k(p_1+p_2+p_3-p_4)$, the factor for the sign vector $(+,+,+,-)$ in this sum.\n\nProve that for every allowed pair $(\\alpha_1,\\alpha_2)$, $\\mathcal{F}_0(p)=0$ for every $p$ satisfying the dispersion relation. For each allowed pair and each integer $k\\ge1$, prove that there exists such a $p$ with $\\mathcal{F}_k(p)\\ne0$.",
+      "title": "Gürses and Pekcan’s four-soliton conjecture for higher-order Hirota bilinear forms"
+    },
+    "zh": {
+      "contribution": "目标用校正后的八项多项式表述零阶恒等，并对每组允许实系数及每个正整数阶要求存在使判据值非零的色散四元组。",
+      "credit": "Metin Gürses 与 Aslı Pekcan 在 arXiv:2511.18466v1 第 2.2 节引理 2.3 提出猜想，在注 3 给出零阶构造及一阶计算，并报告二阶和三阶的类似结果。固定 TrureTuring 声明给出形式化证明。",
+      "motivation": "引理 2.2 确立式 (2.31) 所定义方程族的三孤子条件。四孤子判据进一步检验在哪些阶数仅由色散关系即可得到恒等式。",
+      "statement": "对 $k=0,1,2,\\ldots$，考虑 Hirota 双线性方程\n\n$$\nD_x(D_x^3+\\alpha_1 D_t+\\alpha_2 D_y)^{2k+1}\\{f\\cdot f\\}=0.\n$$\n\n记 $p=(p_1,p_2,p_3,p_4)$，其中 $p_i=(\\kappa_i,\\omega_i,\\ell_i)\\in\\mathbb{R}^3$，并定义多项式\n\n$$\nP_k(\\kappa,\\omega,\\ell)=\\kappa(\\kappa^3+\\alpha_1\\omega+\\alpha_2\\ell)^{2k+1}.\n$$\n\n四孤子条件为 $\\mathcal{F}_k(p)=0$，其中\n\n$$\n\\mathcal{F}_k(p)=\n\\sum_{\\substack{\\sigma\\in\\{\\pm1\\}^4\\\\ \\sigma_1=1}}\n\\left(\\prod_{i=1}^4 \\sigma_i\\right)P_k\\!\\left(\\sum_{i=1}^4 \\sigma_i p_i\\right)\\prod_{1\\le i<j\\le4} P_k(\\sigma_i p_i-\\sigma_j p_j).\n$$\n\n原文式 (1.5) 展开式第五项的最后一个因子读作 $P_k(p_1+p_2+p_3-p_4)$，对应于上述和式中符号向量 $(+,+,+,-)$。\n\n证明对每组允许的 $(\\alpha_1,\\alpha_2)$，所有满足色散关系的 $p$ 都满足 $\\mathcal{F}_0(p)=0$。对每组允许的系数及每个整数 $k\\ge1$，证明存在满足色散关系的 $p$，使 $\\mathcal{F}_k(p)\\ne0$。",
+      "title": "Gürses 与 Pekcan 的高阶 Hirota 双线性形式四孤子猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042146-8230-GursesPekcanFourSoliton",
+  "review_scope": {
+    "boundary_cases": "The undivided relation allows alpha_1 = 0 with alpha_2 nonzero. The zero-index clause uses exponent 1 and the first positive-index case uses exponent 3. The polynomial is defined at degenerate tuples.",
+    "correspondence": {
+      "conclusion": "The conjunction expresses a universal zero at exponent 1 and a dispersive witness with a nonzero value at exponent 2*k+1 for every permitted pair and positive index.",
+      "correspondence": "The displayed sign sum agrees with the eight terms of fourSC because P_k is even. The equalities and the order of the parameters and quantifiers agree with the two Lean conjuncts.",
+      "definitions": "The operator (2.31) gives hirotaP and equation (2.32) gives the cubic dispersion in undivided form. The fifth terminal factor of (1.5) is read according to the sign pattern (+,+,+,-).",
+      "hypotheses": "The coefficients and parameter triples are real, the coefficient pair is nonzero, each triple satisfies dispersion, and the second clause assumes a positive natural index.",
+      "reviewer": "site-review-M5iIhJp0Pmz9bRlFc5DTtHFiPrBfTFF49abp3gAU7ck",
+      "scope": "The statement is the cleared algebraic four-soliton test of (2.31) on the real cubic dispersion locus. Remark 3 explains direct satisfaction and gives the construction at k = 0.",
+      "source_statement": "The sentence after Remark 3 introduces Lemma 2.3 as a conjecture for all k in the family (2.31). The lemma states the zero-index case and the higher-index failure of (1.5)."
+    },
+    "dependencies": "The paper anchors are (1.5), (2.31), (2.32), Remark 3 and Lemma 2.3. Lean uses Mathlib real arithmetic and product-group operations. The proposed proof directly references the pinned TrureTuring result.",
+    "domains": "The coefficients are real and k is natural. An ordered quadruple of real triples is represented by Fin 4 into real triples. Exactly one zero coefficient is permitted.",
+    "nonvacuity": "A nonzero coefficient gives a coordinate in which to solve the cubic dispersion equation for each wave number. The higher-index clause additionally requires a tuple at which the polynomial is nonzero.",
+    "preparer": "site-publication-3ddd573e7b0bf0cd67ddd4e62d7544fd8c343f80",
+    "reviewer": "site-review-M5iIhJp0Pmz9bRlFc5DTtHFiPrBfTFF49abp3gAU7ck",
+    "source_sha256": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1",
+    "target_digest": "03d5f36e04821185d8da84d9d81667e7e3411c3c00080fc798d1c8b56f785f1e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Metin Gürses",
+      "Aslı Pekcan"
+    ],
+    "locator": "§2.2, Lemma 2.3 and the sentence introducing it as a conjecture after Remark 3, p. 10. The bilinear form and dispersion relation are (2.31)–(2.32), p. 8. The eight-term four-soliton test is (1.5), p. 3.",
+    "path": "README.md",
+    "prior_credit": "Gürses and Pekcan propose the general claim in Lemma 2.3. Remark 3 gives a k = 0 four-soliton solution in (2.42) and the k = 1 calculation in (2.43). The authors report similar results for k = 2 and k = 3. The cited TrureTuring theorem proves both clauses of the real four-soliton test using the corrected fifth term and the undivided dispersion relation.",
+    "revision": "3ddd573e7b0bf0cd67ddd4e62d7544fd8c343f80",
+    "sha256": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1"
+  },
+  "source_digest": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1",
+  "sources": {
+    "README.md": {
+      "sha256": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Prod\nimport Mathlib.Data.Real.Basic\n\n/- Definitions adapted from TrureTuring at 60e05b8f00446405fcf3d4251896a4c004852ef7.\n   D5/S3/FluidDynamics/Solitons/GursesPekcanFourSoliton.lean\n   The fifth term of (1.5) uses the sign pattern (+, +, +, -). -/\n\ndef GursesPekcanFourSolitonTarget.hirotaP (α₁ α₂ : ℝ) (m : ℕ) (p : ℝ × ℝ × ℝ) : ℝ :=\n  p.1 * (p.1 ^ 3 + α₁ * p.2.1 + α₂ * p.2.2) ^ m\n\ndef GursesPekcanFourSolitonTarget.dispersion (α₁ α₂ : ℝ) (p : ℝ × ℝ × ℝ) : Prop :=\n  p.1 ^ 3 + α₁ * p.2.1 + α₂ * p.2.2 = 0\n\ndef GursesPekcanFourSolitonTarget.fourSC {E : Type*} [AddCommGroup E] (P : E → ℝ) (p : Fin 4 → E) : ℝ :=\n  P (p 0 - p 1) * P (p 0 - p 2) * P (p 0 - p 3) * P (p 1 - p 2) * P (p 1 - p 3) *\n      P (p 2 - p 3) * P (p 0 + p 1 + p 2 + p 3)\n    - P (p 1 - p 2) * P (p 1 - p 3) * P (p 2 - p 3) * P (p 0 + p 2) * P (p 0 + p 1) *\n      P (p 0 + p 3) * P (p 0 - p 1 - p 2 - p 3)\n    - P (p 0 - p 2) * P (p 0 - p 3) * P (p 2 - p 3) * P (p 0 + p 1) * P (p 1 + p 2) *\n      P (p 1 + p 3) * P (p 0 - p 1 + p 2 + p 3)\n    - P (p 0 - p 1) * P (p 0 - p 3) * P (p 1 - p 3) * P (p 0 + p 2) * P (p 1 + p 2) *\n      P (p 2 + p 3) * P (p 0 + p 1 - p 2 + p 3)\n    - P (p 0 - p 1) * P (p 0 - p 2) * P (p 1 - p 2) * P (p 0 + p 3) * P (p 1 + p 3) *\n      P (p 2 + p 3) * P (p 0 + p 1 + p 2 - p 3)\n    + P (p 0 - p 1) * P (p 2 - p 3) * P (p 0 + p 2) * P (p 0 + p 3) * P (p 1 + p 2) *\n      P (p 1 + p 3) * P (p 0 + p 1 - p 2 - p 3)\n    + P (p 0 - p 2) * P (p 1 - p 3) * P (p 0 + p 1) * P (p 0 + p 3) * P (p 1 + p 2) *\n      P (p 2 + p 3) * P (p 0 - p 1 + p 2 - p 3)\n    + P (p 0 - p 3) * P (p 1 - p 2) * P (p 0 + p 1) * P (p 0 + p 2) * P (p 1 + p 3) *\n      P (p 2 + p 3) * P (p 0 - p 1 - p 2 + p 3)\n\n/-- Gürses and Pekcan, arXiv:2511.18466v1, Lemma 2.3. -/\ndef wishpool_target_prop : Prop :=\n  (∀ α₁ α₂ : ℝ, (α₁, α₂) ≠ (0, 0) → ∀ p : Fin 4 → ℝ × ℝ × ℝ,\n      (∀ i, GursesPekcanFourSolitonTarget.dispersion α₁ α₂ (p i)) → GursesPekcanFourSolitonTarget.fourSC (GursesPekcanFourSolitonTarget.hirotaP α₁ α₂ 1) p = 0) ∧\n    ∀ α₁ α₂ : ℝ, (α₁, α₂) ≠ (0, 0) → ∀ k : ℕ, 1 ≤ k →\n      ∃ p : Fin 4 → ℝ × ℝ × ℝ, (∀ i, GursesPekcanFourSolitonTarget.dispersion α₁ α₂ (p i)) ∧\n        GursesPekcanFourSolitonTarget.fourSC (GursesPekcanFourSolitonTarget.hirotaP α₁ α₂ (2 * k + 1)) p ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "03d5f36e04821185d8da84d9d81667e7e3411c3c00080fc798d1c8b56f785f1e"
+  },
+  "target_id": "proposition"
+}
