@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042146-8230-GursesPekcanFourSoliton",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $k=0,1,2,\\ldots$, consider the Hirota bilinear equation\n\n$$\nD_x(D_x^3+\\alpha_1 D_t+\\alpha_2 D_y)^{2k+1}\\{f\\cdot f\\}=0.\n$$\n\nWrite $p=(p_1,p_2,p_3,p_4)$ with $p_i=(\\kappa_i,\\omega_i,\\ell_i)\\in\\mathbb{R}^3$, and use the polynomial\n\n$$\nP_k(\\kappa,\\omega,\\ell)=\\kappa(\\kappa^3+\\alpha_1\\omega+\\alpha_2\\ell)^{2k+1}.\n$$\n\nThe four-soliton condition is the equation $\\mathcal{F}_k(p)=0$, where\n\n$$\n\\mathcal{F}_k(p)=\n\\sum_{\\substack{\\sigma\\in\\{\\pm1\\}^4\\\\ \\sigma_1=1}}\n\\left(\\prod_{i=1}^4 \\sigma_i\\right)P_k\\!\\left(\\sum_{i=1}^4 \\sigma_i p_i\\right)\\prod_{1\\le i<j\\le4} P_k(\\sigma_i p_i-\\sigma_j p_j).\n$$\n\nIn the displayed expansion (1.5) of the paper, the last factor of the fifth term is read as $P_k(p_1+p_2+p_3-p_4)$, the factor for the sign vector $(+,+,+,-)$ in this sum.\n\nProve that for every allowed pair $(\\alpha_1,\\alpha_2)$, $\\mathcal{F}_0(p)=0$ for every $p$ satisfying the dispersion relation. For each allowed pair and each integer $k\\ge1$, prove that there exists such a $p$ with $\\mathcal{F}_k(p)\\ne0$.",
+          "title": "Gürses and Pekcan’s four-soliton conjecture for higher-order Hirota bilinear forms",
+          "value": "Lemma 2.2 establishes the three-soliton condition throughout the family. The four-soliton test singles out $k=0$ from the higher odd powers."
+        },
+        "zh": {
+          "statement": "对 $k=0,1,2,\\ldots$，考虑 Hirota 双线性方程\n\n$$\nD_x(D_x^3+\\alpha_1 D_t+\\alpha_2 D_y)^{2k+1}\\{f\\cdot f\\}=0.\n$$\n\n记 $p=(p_1,p_2,p_3,p_4)$，其中 $p_i=(\\kappa_i,\\omega_i,\\ell_i)\\in\\mathbb{R}^3$，并定义多项式\n\n$$\nP_k(\\kappa,\\omega,\\ell)=\\kappa(\\kappa^3+\\alpha_1\\omega+\\alpha_2\\ell)^{2k+1}.\n$$\n\n四孤子条件为 $\\mathcal{F}_k(p)=0$，其中\n\n$$\n\\mathcal{F}_k(p)=\n\\sum_{\\substack{\\sigma\\in\\{\\pm1\\}^4\\\\ \\sigma_1=1}}\n\\left(\\prod_{i=1}^4 \\sigma_i\\right)P_k\\!\\left(\\sum_{i=1}^4 \\sigma_i p_i\\right)\\prod_{1\\le i<j\\le4} P_k(\\sigma_i p_i-\\sigma_j p_j).\n$$\n\n原文式 (1.5) 展开式第五项的最后一个因子读作 $P_k(p_1+p_2+p_3-p_4)$，对应于上述和式中符号向量 $(+,+,+,-)$。\n\n证明对每组允许的 $(\\alpha_1,\\alpha_2)$，所有满足色散关系的 $p$ 都满足 $\\mathcal{F}_0(p)=0$。对每组允许的系数及每个整数 $k\\ge1$，证明存在满足色散关系的 $p$，使 $\\mathcal{F}_k(p)\\ne0$。",
+          "title": "Gürses 与 Pekcan 的高阶 Hirota 双线性形式四孤子猜想",
+          "value": "引理 2.2 对整个方程族给出三孤子条件。四孤子判据进一步划定了通过检验的指数 $k=0$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Metin Gürses",
+          "Aslı Pekcan"
+        ],
+        "locator": "§2.2, Lemma 2.3 and the sentence introducing it as a conjecture after Remark 3, p. 10. The bilinear form and dispersion relation are (2.31)–(2.32), p. 8. The eight-term four-soliton test is (1.5), p. 3.",
+        "path": "README.md",
+        "prior_credit": "Gürses and Pekcan propose the general claim in Lemma 2.3. Remark 3 gives a k = 0 four-soliton solution in (2.42) and the k = 1 calculation in (2.43). The authors report similar results for k = 2 and k = 3. The cited TrureTuring theorem proves both clauses of the real four-soliton test using the corrected fifth term and the undivided dispersion relation.",
+        "revision": "3ddd573e7b0bf0cd67ddd4e62d7544fd8c343f80",
+        "sha256": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1"
+      },
+      "state": "preparing",
+      "target_digest": "03d5f36e04821185d8da84d9d81667e7e3411c3c00080fc798d1c8b56f785f1e"
+    }
+  }
 }
