@@ -24,6 +24,30 @@
           "value": "引理 2.2 对整个方程族给出三孤子条件。四孤子判据进一步划定了通过检验的指数 $k=0$。"
         }
       },
+      "review": {
+        "boundary_cases": "The undivided relation allows alpha_1 = 0 with alpha_2 nonzero. The zero-index clause uses exponent 1 and the first positive-index case uses exponent 3. The polynomial is defined at degenerate tuples.",
+        "correspondence": {
+          "conclusion": "The conjunction expresses a universal zero at exponent 1 and a dispersive witness with a nonzero value at exponent 2*k+1 for every permitted pair and positive index.",
+          "correspondence": "The displayed sign sum agrees with the eight terms of fourSC because P_k is even. The equalities and the order of the parameters and quantifiers agree with the two Lean conjuncts.",
+          "definitions": "The operator (2.31) gives hirotaP and equation (2.32) gives the cubic dispersion in undivided form. The fifth terminal factor of (1.5) is read according to the sign pattern (+,+,+,-).",
+          "hypotheses": "The coefficients and parameter triples are real, the coefficient pair is nonzero, each triple satisfies dispersion, and the second clause assumes a positive natural index.",
+          "reviewer": "site-review-M5iIhJp0Pmz9bRlFc5DTtHFiPrBfTFF49abp3gAU7ck",
+          "scope": "The statement is the cleared algebraic four-soliton test of (2.31) on the real cubic dispersion locus. Remark 3 explains direct satisfaction and gives the construction at k = 0.",
+          "source_statement": "The sentence after Remark 3 introduces Lemma 2.3 as a conjecture for all k in the family (2.31). The lemma states the zero-index case and the higher-index failure of (1.5)."
+        },
+        "dependencies": "The paper anchors are (1.5), (2.31), (2.32), Remark 3 and Lemma 2.3. Lean uses Mathlib real arithmetic and product-group operations. The proposed proof directly references the pinned TrureTuring result.",
+        "domains": "The coefficients are real and k is natural. An ordered quadruple of real triples is represented by Fin 4 into real triples. Exactly one zero coefficient is permitted.",
+        "evidence": {
+          "audit_sha256": "efe206921d57b8dd71b73b98111167e4f3f47b4a55505ebbc1dafd421220c3c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24d08d37ce71025fb41d9dc29e91aec45bb9849c60ecf7ace9c01a815cd13072"
+        },
+        "nonvacuity": "A nonzero coefficient gives a coordinate in which to solve the cubic dispersion equation for each wave number. The higher-index clause additionally requires a tuple at which the polynomial is nonzero.",
+        "preparer": "site-publication-3ddd573e7b0bf0cd67ddd4e62d7544fd8c343f80",
+        "reviewer": "site-review-M5iIhJp0Pmz9bRlFc5DTtHFiPrBfTFF49abp3gAU7ck",
+        "source_sha256": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1",
+        "target_digest": "03d5f36e04821185d8da84d9d81667e7e3411c3c00080fc798d1c8b56f785f1e"
+      },
       "source": {
         "authors": [
           "Metin Gürses",
@@ -35,7 +59,7 @@
         "revision": "3ddd573e7b0bf0cd67ddd4e62d7544fd8c343f80",
         "sha256": "4403b3521829b11f136c91f063c52c1cdfd2b9a54b7bfcc822694efa79539ec1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03d5f36e04821185d8da84d9d81667e7e3411c3c00080fc798d1c8b56f785f1e"
     }
   }
